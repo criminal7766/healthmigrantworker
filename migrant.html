@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Migrant Portal</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    .card { border: 1px solid #ccc; padding: 20px; border-radius: 10px; width: 300px; margin: auto; }
+    input { width: 100%; padding: 8px; margin-top: 5px; }
+    button { margin-top: 10px; padding: 10px; width: 100%; background: teal; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Migrant Portal</h2>
+
+<div class="card" id="loginCard">
+  <h3>Login</h3>
+  <input type="text" id="healthId" placeholder="Enter Health ID">
+  <button onclick="login()">Login</button>
+</div>
+
+<div class="card" id="recordCard" style="display:none;">
+  <h3>Your Health Record</h3>
+  <div id="records"></div>
+</div>
+
+<script>
+const migrants = [
+  { id: "MH1", name: "Ravi Kumar", age: 28, gender: "Male", origin: "Bihar", disease: "None" },
+  { id: "MH2", name: "Sita Devi", age: 34, gender: "Female", origin: "Odisha", disease: "TB" }
+];
+
+function login() {
+  const id = document.getElementById("healthId").value.trim();
+  const migrant = migrants.find(m => m.id === id);
+  if(migrant) {
+    document.getElementById("loginCard").style.display = "none";
+    document.getElementById("recordCard").style.display = "block";
+    document.getElementById("records").innerHTML = `
+      <p><b>Name:</b> ${migrant.name}</p>
+      <p><b>Age:</b> ${migrant.age}</p>
+      <p><b>Gender:</b> ${migrant.gender}</p>
+      <p><b>Origin:</b> ${migrant.origin}</p>
+      <p><b>Disease Flag:</b> ${migrant.disease}</p>
+    `;
+  } else alert("Invalid Health ID");
+}
+</script>
+
+</body>
+</html>
